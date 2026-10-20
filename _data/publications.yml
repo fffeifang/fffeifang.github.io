@@ -41,3 +41,12 @@ main:
     notes: "Acceptance rate: 33.9% (19/56)" 
     image: ./assets/img/dhnsw_.png
     image_fit: contain
+
+  - title: "KVCompass: A Discovery Plane for Internet-Scale Prefix Cache Sharing in LLM Serving"
+    authors: Shiyi Ling, <strong>Fei Fang</strong>, Chen Qian.
+    conference_short: SIGMETRICS '27
+    conference: ACM SIGMETRICS International Conference on Measurement and Modeling of Computer Systems <strong>(SIGMETRICS)</strong>, 2027. Accepted.
+    pdf: https://arxiv.org/pdf/2610.24179
+    notes: "Acceptance rate: 17.7% (29/164)"
+    image: ./assets/img/kvcompass.png
+    image_fit: contain

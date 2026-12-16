@@ -233,8 +233,11 @@ a:hover small {
 }
 
 .wrapper {
-  width:960px;
+  width:auto;
+  max-width:1200px;
   margin:0 auto;
+  padding:0 40px;
+  box-sizing:border-box;
 }
 
 blockquote {
@@ -353,7 +356,7 @@ header ul a strong {
 }
 
 section {
-  width:650px;
+  width:calc(100% - 300px);
   float:right;
   padding-top:4.0em;
   padding-bottom:50px;
@@ -388,6 +391,8 @@ footer {
   div.wrapper {
     width:auto;
     margin:0;
+    padding:0;
+    max-width:none;
   }
 
 

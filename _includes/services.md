@@ -5,13 +5,18 @@
 <ul style="margin:0 0 20px;">
   <li>
     <a href="https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=90">
-      <autocolor>IEEE/ACM Transactions on Networking (ToN), Reviewer (2025)</autocolor>
+      <autocolor>IEEE/ACM Transactions on Networking (ToN), Reviewer (2025, 2026)</autocolor>
     </a>
   </li>
   <li>
   <a href="https://www.sciencedirect.com/journal/performance-evaluation">
     <autocolor>Performance Evaluation, Reviewer (2026)</autocolor>
   </a>
+  </li>
+  <li>
+    <a href="https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=7755">
+      <autocolor>IEEE Transactions on Mobile Computing (TMC), Reviewer (2026)</autocolor>
+    </a>
   </li>
 </ul>
 

@@ -8,10 +8,12 @@ I am currently a third-year Ph.D. student in the Department of Computer Science 
 
 ## Research Interests
 
-- **Computer Networks & Distributed System:** RDMA-based disaggregated memory systems 
-- **Networked ML Systems:** : Co-design of ML serving and inference optimization with network
-- **RAG Systems:** Vector databases 
-  
+I build high-performance inference and data systems for large language models and multimodal models, with a focus on co-designing ML serving with networking, memory, and GPU runtimes:
+
+- **LLM & Multimodal Inference Systems:** Stage-disaggregated serving, GPU runtime optimization, and decentralized/privacy-preserving serving overlays.
+- **Distributed KV-Cache Management:** Prefix and retrieval-aware KV-cache reuse, cache-aware request routing, and Internet-scale cache sharing.
+- **Networked & Disaggregated Memory Systems:** RDMA-based disaggregated memory and high-performance vector search for RAG and agentic workloads.
+
 <!-- ## News
 
 - **[Feb. 2020]** Our paper about incremental learning is accepted to CVPR 2020.

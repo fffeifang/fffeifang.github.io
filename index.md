@@ -4,7 +4,7 @@ layout: homepage
 
 ## About Me
 
-I am currently a third-year Ph.D. student in the Department of Computer Science and Engineering at University of California, Santa Cruz. My advisor is Prof. [Chen Qian](https://users.soe.ucsc.edu/~qian/). I received my bachelor degree from the Department of Computer Science and Technology, East China Normal University (ECNU) in July 2024.
+I am currently a third-year Ph.D. student in the Department of Computer Science and Engineering at University of California, Santa Cruz. My advisor is Prof. [Chen Qian](https://users.soe.ucsc.edu/~qian/). I received my bachelor degree from the Department of Computer Science and Technology, East China Normal University (ECNU) in July 2024. My boyfriend, [Chung-Hsiang Lo](https://lzxjustin.github.io/), also does ML systems research. Our cat, Socket, is running around this page.
 
 ## Research Interests
 

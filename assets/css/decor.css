@@ -1,0 +1,159 @@
+/* Soft palette and light decoration, loaded after the theme.
+   Remove its <link> in _layouts/homepage.html to go back to the original look. */
+:root {
+  /* Palette: 547C69 green, E35E69 red, F6E6CA cream, 69A079 light green, EABCAC blush */
+  --d-green: #547c69;
+  --d-red: #e35e69;
+  --d-cream: #f6e6ca;
+  --d-leaf: #69a079;
+  --d-blush: #eabcac;
+
+  /* One dark green look for everyone, whatever the system theme */
+  color-scheme: dark;
+  --d-bg: #1e2925;
+  --d-text: #ccd3ce;
+  --d-strong: #ece8dd;
+  --d-head: #efe2c8;
+  --d-link: #93c7a3;
+  --d-rose: #dd9a9c;            /* the red, softened */
+  --d-wash-a: rgba(84, 124, 105, 0.32);
+  --d-wash-b: rgba(84, 124, 105, 0.14);
+  --d-line: #a8666b;
+  --d-stripe: #7d4a50;
+  --global-theme-color: var(--d-green);
+}
+
+/* Palette */
+body { background-color: var(--d-bg); color: var(--d-text); }
+autocolor { color: var(--d-text); }
+strong, papertitle { color: var(--d-strong); }
+dt, th { color: var(--d-head); }
+code, pre { color: var(--d-text); background: rgba(0, 0, 0, 0.18); border-color: rgba(255, 255, 255, 0.12); }
+section, .poster-entry { border-color: rgba(255, 255, 255, 0.12); }
+lightonly { visibility: hidden; }
+darkonly { visibility: visible; }
+h1, h2, h3, h4, h5, h6 { color: var(--d-head); }
+a { color: var(--d-link); }
+a:hover { color: var(--d-rose); }
+.social-icons a { color: var(--d-head) !important; }
+.social-icons a:hover { color: var(--d-rose) !important; background-color: transparent; }
+.publication-note-inline strong, .publication-note-inline strong i { color: var(--d-rose); }
+.poster-pdf-link { color: var(--d-link); border-color: var(--d-link); }
+.poster-pdf-link:hover { background: var(--d-link); color: var(--d-bg); }
+
+/* The theme's dark-mode publication styles, applied always */
+.publications ol.bibliography li .links a.btn { color: var(--d-text); border-color: rgba(204, 211, 206, 0.55); }
+.publications ol.bibliography li .links a.btn:hover { color: var(--d-link); border-color: var(--d-link); }
+.publications ol.bibliography li .artifact-badge { color: #f0f0f0; background: rgba(120, 120, 120, 0.2); border-color: rgba(170, 170, 170, 0.45); }
+.publications ol.bibliography li .artifact-badge-avaliable { color: #ffd7b0; background: rgba(196, 117, 36, 0.28); border-color: rgba(255, 180, 107, 0.55); }
+.publications ol.bibliography li .artifact-badge-functional { color: #cae1ff; background: rgba(45, 98, 182, 0.3); border-color: rgba(124, 174, 255, 0.6); }
+.publications ol.bibliography li .artifact-badge-reproduced { color: #e3d4ff; background: rgba(107, 62, 165, 0.3); border-color: rgba(190, 155, 255, 0.58); }
+
+/* Stripe along the top edge */
+body { border-top: 3px solid var(--d-stripe); }
+
+/* Two faint washes of colour that drift slowly behind the page */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -15%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 18% 22%, var(--d-wash-a), transparent 38%),
+    radial-gradient(circle at 84% 76%, var(--d-wash-b), transparent 40%);
+  animation: d-drift 9s ease-in-out infinite alternate;
+}
+@keyframes d-drift { to { transform: translate(11%, 9%); } }
+
+/* The pixel cat; drawing and behaviour in assets/js/cat.js. Its feet stand on the element's origin. */
+.cat { --px: 2px; transition: opacity 0.3s; position: fixed; left: 0; top: 0; width: 0; height: 0; z-index: 10; pointer-events: none; }
+.cat canvas { position: absolute; left: calc(var(--px) * -20); bottom: 0; width: calc(var(--px) * 40); height: calc(var(--px) * 28); image-rendering: pixelated; }
+.cat b { position: absolute; left: calc(var(--px) * -13); bottom: 0; width: calc(var(--px) * 26); height: calc(var(--px) * 22); pointer-events: auto; cursor: pointer; }
+/* Heart drawn on a 7 x 6 pixel grid */
+.cat i {
+  position: absolute; left: 0; bottom: calc(var(--px) * 23); width: calc(var(--px) * 7); height: calc(var(--px) * 6); background: var(--d-red);
+  clip-path: polygon(14.3% 0, 42.9% 0, 42.9% 16.7%, 57.1% 16.7%, 57.1% 0, 85.7% 0, 85.7% 16.7%, 100% 16.7%, 100% 50%, 85.7% 50%, 85.7% 66.7%, 71.4% 66.7%, 71.4% 83.3%, 57.1% 83.3%, 57.1% 100%, 42.9% 100%, 42.9% 83.3%, 28.6% 83.3%, 28.6% 66.7%, 14.3% 66.7%, 14.3% 50%, 0 50%, 0 16.7%, 14.3% 16.7%);
+  animation: cat-heart 1.3s ease-out both;
+}
+/* Speech bubble with stepped pixel corners */
+.cat-say {
+  position: absolute; padding: 5px 9px; background: #fffefb; color: #4a3a36; white-space: nowrap; text-align: center;
+  font: 700 12px/1.35 "Ubuntu Mono", Menlo, "PingFang SC", "Microsoft YaHei", monospace;
+  box-shadow: 0 -2px #4a3a36, 0 2px #4a3a36, -2px 0 #4a3a36, 2px 0 #4a3a36;
+  opacity: 0; transform: translateY(6px); transition: opacity 0.18s steps(3), transform 0.18s steps(3);
+}
+.cat-say.on { opacity: 1; transform: none; }
+.cat-say span { display: block; }
+.cat-say span + span { color: #41705b; }
+.cat-say, .cat-menu { color-scheme: light; }
+.cat-say::after { content: ""; position: absolute; width: 6px; height: 6px; background: #fffefb; box-shadow: 2px 0 #4a3a36, -2px 0 #4a3a36, 0 2px #4a3a36; }
+.cat-say[data-side=up]::after { left: calc(var(--tip) - 3px); top: 100%; }
+.cat-say[data-side=right]::after { right: 100%; bottom: 8px; box-shadow: 0 2px #4a3a36, 0 -2px #4a3a36, -2px 0 #4a3a36; }
+.cat-say[data-side=left]::after { left: 100%; bottom: 8px; box-shadow: 0 2px #4a3a36, 0 -2px #4a3a36, 2px 0 #4a3a36; }
+/* Puff of smoke when it changes into the devil and back */
+.cat em { position: absolute; left: -4px; bottom: 24px; width: 8px; height: 8px; background: #b98b90; animation: cat-puff 0.55s steps(6) both; }
+@keyframes cat-puff { to { transform: translate(var(--dx), var(--dy)) scale(0.4); opacity: 0; } }
+.cat b { -webkit-user-select: none; user-select: none; touch-action: manipulation; }
+
+/* Click menu: same bubble, two buttons */
+.cat-menu { padding: 3px; visibility: hidden; }
+.cat-menu.on { visibility: visible; pointer-events: auto; }
+.cat-menu button { display: flex; align-items: center; gap: 8px; width: 100%; padding: 6px 9px; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.cat-menu button:hover { background: #f6e6ca; }
+.cat-menu button[hidden] { display: none; }
+.cat-menu canvas { position: static; width: 22px; height: auto; }
+
+/* Cat tree: 60 x 80 pixels drawn at 2x */
+.cat-tree { position: fixed; bottom: 0; width: 120px; height: 160px; z-index: 9; pointer-events: none; }
+.cat-tree canvas { width: 120px; height: 160px; image-rendering: pixelated; }
+.cat-tree.grow canvas { transform-origin: 50% 100%; animation: cat-tree 0.5s steps(8) both; }
+.cat-step { position: absolute; width: 60px; height: 10px; }
+@keyframes cat-tree { from { transform: scaleY(0); } 70% { transform: scaleY(1.08); } to { transform: none; } }
+
+/* Teaser wand */
+.cat-wand { position: fixed; inset: 0; z-index: 11; pointer-events: none; overflow: hidden; }
+.cat-wand > * { position: absolute; left: 0; top: 0; transform-origin: 0 50%; }
+.cat-wand u { width: 78px; height: 4px; background: #b5743f; box-shadow: 0 0 0 1px #4a3a36; }
+.cat-wand s { height: 1.5px; background: var(--d-text); }
+.cat-wand canvas { width: 15px; height: 21px; image-rendering: pixelated; transform-origin: 50% 0; }
+@keyframes cat-heart { from { opacity: 1; transform: translate(-50%, 0) scale(0.6); } to { opacity: 0; transform: translate(calc(-50% + var(--dx)), -56px); } }
+.cat.away { opacity: 0; transition: none; }   /* leave at once, so it never fades out over text */
+.cat.away b { pointer-events: none; }
+@media (max-width: 760px) { .cat { --px: 1.5px; } }
+
+/* Plain photo with a soft shadow; same outer size as before */
+.image.avatar img { padding: 0; margin: 20px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18); }
+
+/* Short line under section titles */
+section h2::after {
+  content: "";
+  display: block;
+  width: 32px;
+  height: 2px;
+  margin-top: 7px;
+  border-radius: 2px;
+  background: var(--d-line);
+  transition: width 0.35s ease;
+}
+section h2:hover::after { width: 64px; }
+
+/* Paper thumbnails lift slightly */
+.publications ol.bibliography li .teaser {
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.22);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.publications ol.bibliography li:hover .teaser {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before { animation: none; }
+  section h2::after, .publications ol.bibliography li .teaser { transition: none; }
+}
+/* On paper: dark ink on white */
+@media print {
+  :root { color-scheme: light; --d-bg: #fff; --d-text: #333; --d-strong: #111; --d-head: #1f4a3b; --d-link: #2a6b52; --d-rose: #a33; }
+  body::before, .cat, .cat-wand, .cat-tree { display: none !important; }
+}

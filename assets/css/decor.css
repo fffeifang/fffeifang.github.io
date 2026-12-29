@@ -111,6 +111,23 @@ body::before {
 .cat-step { position: absolute; width: 60px; height: 10px; }
 @keyframes cat-tree { from { transform: scaleY(0); } 70% { transform: scaleY(1.08); } to { transform: none; } }
 
+/* Plastic ball it plays with on its own, 9 x 9 pixels */
+.cat-ball { position: fixed; left: 0; top: 0; width: 18px; height: 18px; z-index: 10; pointer-events: none; image-rendering: pixelated; transition: opacity 0.4s; }
+.cat-ball.gone { opacity: 0; }
+@media (max-width: 760px) { .cat-ball { width: 13.5px; height: 13.5px; } }
+
+/* Side table and the mug that gets pushed off, drawn at 2x */
+.cat-desk { position: fixed; bottom: 0; width: 104px; height: 56px; z-index: 9; pointer-events: none; transition: opacity 0.4s; animation: cat-desk 0.3s steps(6) both; }
+.cat-desk.gone { opacity: 0; }
+.cat-desk canvas { position: absolute; left: 0; bottom: 0; width: 104px; height: 56px; image-rendering: pixelated; }
+.cat-desk .cat-mug { bottom: 56px; width: 18px; height: 18px; }
+.cat-mug.flying { position: fixed; left: 0; top: 0; width: 18px; height: 18px; z-index: 10; pointer-events: none; image-rendering: pixelated; }
+.cat-desk s { position: absolute; bottom: 0; width: 34px; height: 4px; background: #b5743f; animation: cat-pool 0.4s steps(6) both; }
+.cat-desk i { position: absolute; bottom: 0; width: 6px; height: 6px; box-shadow: 0 0 0 1px #4a3a36; animation: cat-bit 0.5s linear both; }
+@keyframes cat-desk { from { transform: translateY(100%); } }
+@keyframes cat-pool { from { transform: scaleX(0.2); } }
+@keyframes cat-bit { 45% { transform: translate(calc(var(--dx) * 0.6), var(--up)); } to { transform: translate(var(--dx), 0); } }
+
 /* Teaser wand */
 .cat-wand { position: fixed; inset: 0; z-index: 11; pointer-events: none; overflow: hidden; }
 .cat-wand > * { position: absolute; left: 0; top: 0; transform-origin: 0 50%; }
@@ -155,5 +172,13 @@ section h2:hover::after { width: 64px; }
 /* On paper: dark ink on white */
 @media print {
   :root { color-scheme: light; --d-bg: #fff; --d-text: #333; --d-strong: #111; --d-head: #1f4a3b; --d-link: #2a6b52; --d-rose: #a33; }
-  body::before, .cat, .cat-wand, .cat-tree { display: none !important; }
+  body::before, .cat, .cat-wand, .cat-tree, .cat-ball, .cat-desk, .cat-mug { display: none !important; }
 }
+
+/* Christmas hat on the portrait */
+header .avatar { position: relative; display: block; }
+.avatar-hat { position: absolute; left: calc(50% - 56px); top: -5px; width: 63px; height: 39px; image-rendering: pixelated; transform: rotate(-16deg); pointer-events: none; }
+
+/* Confetti on the acceptance rates, assets/js/eggs.js */
+.egg { cursor: pointer; }
+.egg-bit { position: fixed; z-index: 12; pointer-events: none; }

@@ -6,9 +6,11 @@ email: ffang6@ucsc.edu
 
 # Search Engine Optimization (SEO)
 # The following information is used to improve the website traffic from search engines, e.g., Google.
-keywords: minimal light
-description: The Minimal Light is a simple and elegant jekyll theme for academic personal homepage.
-canonical: https://minimal-light-theme.yliu.me/
+keywords: Fei Fang, 方菲, UC Santa Cruz, UCSC, LLM inference, multimodal inference, ML systems, KV cache, disaggregated memory, RDMA, vector search
+description: Fei Fang is a Ph.D. student at UC Santa Cruz building high-performance inference and data systems for large language and multimodal models.
+canonical: https://fffeifang.github.io/
+# Card shown when the link is shared, 1200 x 630
+share_image: assets/img/share-card.png
 
 # Links 
 # If you don't need one of them, you may delete the corresponding line.
@@ -38,7 +40,7 @@ font: "Serif" # or "Sans Serif"
 
 # Google Analytics ID
 # Please remove this if you don't use Google Analytics
-google_analytics: UA-111540567-4
+# google_analytics:
 
 # Use this project as a remote theme for GitHub Pages
 # See the guide here: https://docs.github.com/en/pages/setting-up-a-github-pages-site-with-jekyll/adding-a-theme-to-your-github-pages-site-using-jekyll

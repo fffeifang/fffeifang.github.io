@@ -12,6 +12,18 @@
     {% endif %}
     {% if site.canonical %}
     <link rel="canonical" href="{{ site.canonical }}"/>
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="{{ site.canonical }}">
+    <meta property="og:site_name" content="{{ site.title }}">
+    <meta property="og:title" content="{{ site.title }} | {{ site.affiliation }}">
+    <meta property="og:description" content="{{ site.description }}">
+    {% if site.share_image %}
+    <meta property="og:image" content="{{ site.canonical }}{{ site.share_image }}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="{{ site.title }}, {{ site.affiliation }}, with a pixel cat">
+    <meta name="twitter:card" content="summary_large_image">
+    {% endif %}
     {% endif %}
 
     <link rel="icon" href="{{ site.favicon }}" type="image/png" />
@@ -112,6 +124,7 @@
     <script src="{{ "/assets/js/cat.js" | relative_url }}"></script>
     <script src="{{ "/assets/js/eggs.js" | relative_url }}"></script>
     <script src="{{ "/assets/js/copy-email.js" | relative_url }}"></script>
+    <script src="{{ "/assets/js/reading.js" | relative_url }}"></script>
     {% if site.google_analytics %}
     <script>
       (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){

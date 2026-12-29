@@ -76,7 +76,7 @@ blockquote { background: var(--global-bg-color); border-left: 2px solid var(--gl
     line-height: 1.35;
 }
 
-.publications ol.bibliography li .artifact-badge-avaliable {
+.publications ol.bibliography li .artifact-badge-available {
     color: #9a4b00;
     background: #fff1e2;
     border-color: #ffc993;

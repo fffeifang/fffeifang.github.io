@@ -45,7 +45,7 @@ a:hover { color: var(--d-rose); }
 .publications ol.bibliography li .links a.btn { color: var(--d-text); border-color: rgba(204, 211, 206, 0.55); }
 .publications ol.bibliography li .links a.btn:hover { color: var(--d-link); border-color: var(--d-link); }
 .publications ol.bibliography li .artifact-badge { color: #f0f0f0; background: rgba(120, 120, 120, 0.2); border-color: rgba(170, 170, 170, 0.45); }
-.publications ol.bibliography li .artifact-badge-avaliable { color: #ffd7b0; background: rgba(196, 117, 36, 0.28); border-color: rgba(255, 180, 107, 0.55); }
+.publications ol.bibliography li .artifact-badge-available { color: #ffd7b0; background: rgba(196, 117, 36, 0.28); border-color: rgba(255, 180, 107, 0.55); }
 .publications ol.bibliography li .artifact-badge-functional { color: #cae1ff; background: rgba(45, 98, 182, 0.3); border-color: rgba(124, 174, 255, 0.6); }
 .publications ol.bibliography li .artifact-badge-reproduced { color: #e3d4ff; background: rgba(107, 62, 165, 0.3); border-color: rgba(190, 155, 255, 0.58); }
 

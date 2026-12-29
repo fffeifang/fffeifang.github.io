@@ -14,7 +14,7 @@ main:
     image_fit: contain
 
   - title: "PlanetServe: A Decentralized, Scalable, and Privacy-Preserving Overlay for Democratizing Large Language Model Serving"
-    authors: <strong>Fei Fang*</strong>, Yifan Hua*, Shengze Wang* (Co-primiary author), Ruilin Zhou, Yi Liu, Chen Qian and Xiaoxue Zhang.
+    authors: <strong>Fei Fang*</strong>, Yifan Hua*, Shengze Wang* (Co-primary author), Ruilin Zhou, Yi Liu, Chen Qian and Xiaoxue Zhang.
     conference_short: NSDI '26
     conference: 23rd USENIX Symposium on Networked Systems Design and Implementation <strong>(NSDI)</strong>, 2026.
     pdf: https://www.usenix.org/system/files/nsdi26-fang.pdf 
@@ -24,7 +24,7 @@ main:
     bibtex: ./assets/files/planetserve_nsdi26.bib
     image: ./assets/img/PlanetServe.png
     artifact:
-      - Artifact avaliable
+      - Artifact available
       - Artifact functional
       - Artifact reproduced
     notes: "Acceptance rate: 22.1% (100/452)"

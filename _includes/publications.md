@@ -49,7 +49,7 @@
     {% if link.artifact %}
     <div class="artifact-badges">
       {% for badge in link.artifact %}
-      <span class="artifact-badge{% if badge contains 'avaliable' %} artifact-badge-avaliable{% endif %}{% if badge contains 'functional' %} artifact-badge-functional{% endif %}{% if badge contains 'reproduced' %} artifact-badge-reproduced{% endif %}">{{ badge }}</span>
+      <span class="artifact-badge{% if badge contains 'available' %} artifact-badge-available{% endif %}{% if badge contains 'functional' %} artifact-badge-functional{% endif %}{% if badge contains 'reproduced' %} artifact-badge-reproduced{% endif %}">{{ badge }}</span>
       {% endfor %}
     </div>
     {% endif %}

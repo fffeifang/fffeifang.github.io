@@ -83,7 +83,7 @@ blockquote { background: var(--global-bg-color); border-left: 2px solid var(--gl
     line-height: 1.35;
 }
 
-.publications ol.bibliography li .artifact-badge-avaliable {
+.publications ol.bibliography li .artifact-badge-available {
     color: #9a4b00;
     background: #fff1e2;
     border-color: #ffc993;
@@ -107,7 +107,7 @@ blockquote { background: var(--global-bg-color); border-left: 2px solid var(--gl
     background: rgba(120, 120, 120, 0.2);
     border-color: rgba(170, 170, 170, 0.45);
 }
-.publications ol.bibliography li .artifact-badge-avaliable {
+.publications ol.bibliography li .artifact-badge-available {
     color: #ffd7b0;
     background: rgba(196, 117, 36, 0.28);
     border-color: rgba(255, 180, 107, 0.55);

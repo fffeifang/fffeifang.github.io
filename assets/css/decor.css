@@ -172,12 +172,22 @@ section h2:hover::after { width: 64px; }
 /* On paper: dark ink on white */
 @media print {
   :root { color-scheme: light; --d-bg: #fff; --d-text: #333; --d-strong: #111; --d-head: #1f4a3b; --d-link: #2a6b52; --d-rose: #a33; }
-  body::before, .cat, .cat-wand, .cat-tree, .cat-ball, .cat-desk, .cat-mug { display: none !important; }
+  body::before, .cat, .cat-wand, .cat-tree, .cat-ball, .cat-desk, .cat-mug, .avatar-pin { display: none !important; }
 }
 
-/* Christmas hat on the portrait */
+/* Holiday hat, lantern or horns on the portrait */
 header .avatar { position: relative; display: block; }
-.avatar-hat { position: absolute; left: calc(50% - 56px); top: -5px; width: 63px; height: 39px; image-rendering: pixelated; transform: rotate(-16deg); pointer-events: none; }
+.avatar-pin { position: absolute; height: auto; image-rendering: pixelated; pointer-events: none; }
+.avatar-pin.hat { left: calc(50% - 56px); top: -5px; transform: rotate(-16deg); }
+.avatar-pin.lamp { left: calc(50% + 40px); top: 22px; transform-origin: 50% 0; animation: avatar-lamp 2.4s ease-in-out infinite alternate; }
+.avatar-pin.party { left: calc(50% - 48px); top: -15px; transform: rotate(-16deg); }
+.avatar-pin.balloon { transform-origin: 50% 100%; animation: avatar-lamp 2.8s ease-in-out infinite alternate; }
+.avatar-pin.b0 { left: calc(50% + 54px); top: 34px; }
+.avatar-pin.b1 { left: calc(50% + 73px); top: 18px; animation-delay: -1.1s; }
+.avatar-pin.b2 { left: calc(50% + 90px); top: 40px; animation-delay: -2s; }
+.avatar-pin.horns { left: calc(50% - 50px); top: 1px; transform: rotate(-12deg); }
+@keyframes avatar-lamp { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
+@media (prefers-reduced-motion: reduce) { .avatar-pin.lamp, .avatar-pin.balloon { animation: none; } }
 
 /* Confetti on the acceptance rates, assets/js/eggs.js */
 .egg { cursor: pointer; }

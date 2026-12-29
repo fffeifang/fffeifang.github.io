@@ -11,7 +11,7 @@
               R: '#fbc6cd', E: '#7cc4f2', N: '#2b2226', H: '#ffffff', T: '#ee6f86', Z: '#69a079',
               F: '#b5743f', M: '#e35e69', V: '#9c2f3f', Y: '#ffd66b', L: '#cbe8fa', A: '#aeb9b6', C: '#8a9693', O: '#e08a3c' };
   // ---------- Holidays: picked from the visitor's date, every year, nothing to update by hand. ----------
-  // Add ?season=xmas, cny, halloween, bday or none to the address to preview one.
+  // Add ?season=xmas, cny, halloween, bday, fei or none to the address to preview one.
   // Chinese New Year as month * 100 + day. Listed because browsers get some years wrong (2027 by a day); later years are worked out.
   var NEW_YEAR = { 2027: 206, 2028: 126, 2029: 213, 2030: 203, 2031: 123, 2032: 211, 2033: 131, 2034: 219, 2035: 208, 2036: 128, 2037: 215, 2038: 204, 2039: 124, 2040: 212 };
   function newYear(year) {
@@ -29,6 +29,7 @@
   function seasonOf(d) {
     var md = (d.getMonth() + 1) * 100 + d.getDate(), ny = newYear(d.getFullYear());
     if (md === 128) return 'bday';             // Socket's birthday comes before everything else
+    if (md === 819) return 'fei';              // Fei's birthday
     if (md >= 1201 || md <= 106) return 'xmas';
     if (md >= 1025 && md <= 1031) return 'halloween';
     if (ny) {                                  // New Year's Eve to the Lantern Festival
@@ -40,12 +41,14 @@
   function greeting(d) {
     var md = (d.getMonth() + 1) * 100 + d.getDate();
     if (season === 'bday') return "It's my birthday!";
+    if (season === 'fei') return "It's mommy's birthday!";
     if (season === 'cny') return 'Happy Chinese New Year!';
     if (season === 'halloween') return 'Trick or treat!';
     return md >= 1231 || md <= 106 ? 'Happy New Year!' : md > 1226 ? 'Happy holidays!' : 'Merry Christmas!';
   }
   var asked = (/[?&]season=(\w+)/.exec(location.search) || [])[1];
   var season = asked ? asked.replace('none', '') : seasonOf(new Date());
+  var party = season === 'bday' || season === 'fei';
   var plain = false;                           // true while drawing frames that have their own headgear
   // Drawn on top of every head; ox, oy is the head's top left corner.
   function dress(g, ox, oy) {
@@ -65,7 +68,7 @@
       g.box(ox + 7, oy, 12, 1, 'M'); g.box(ox + 8, oy - 1, 10, 1, 'M'); g.box(ox + 10, oy - 2, 6, 1, 'M'); g.box(ox + 12, oy - 3, 2, 1, 'Y');
       g.box(ox + 7, oy + 1, 12, 1, 'Y'); g.box(ox + 12, oy, 2, 1, 'Y');
     });
-    if (season === 'bday' && !plain) g.lay(function (g) {     // party hat
+    if (party && !plain) g.lay(function (g) {     // party hat
       [[8, 10], [9, 8], [10, 6], [11, 4], [12, 2]].forEach(function (a, i) { g.box(ox + a[0], oy + 1 - i, a[1], 1, i % 2 ? 'Y' : 'T'); });
       g.box(ox + 12, oy - 4, 2, 1, 'H'); g.box(ox + 7, oy + 2, 12, 1, 'E');
     });
@@ -131,7 +134,7 @@
       g.box(10, 23, 2, 4, 'S'); g.box(28, 23, 2, 4, 'S');
       [13, 17, 22, 26].forEach(function (x) { g.box(x, 25, 1, 2, 'K'); });
     }).also(jacket(10, 21, 20, 4)).lay(head(7, 6 + nod, mood)).also(function (g) {
-      if (season === 'bday' && !plain) g.lay(function (g) {    // cake with a candle
+      if (party && !plain) g.lay(function (g) {    // cake with a candle
         g.box(1, 23, 8, 4, 'P'); g.box(1, 23, 8, 1, 'H'); g.dot(2, 24, 'H'); g.dot(5, 24, 'H'); g.dot(7, 24, 'H'); g.box(1, 26, 8, 1, 'F');
         g.box(4, 20, 1, 3, 'E'); g.box(4, 18, 1, 2, 'Y');
       });
@@ -411,6 +414,7 @@
 
   // The cat tree: three shelves the cat can stand on, in the empty space under the sidebar. Remembered between visits.
   var tree = null, route = [];                 // route: shelves still to climb
+  function balloon(k) { return ['..KKK..', '.KkkkK.', 'KkHkkkK', 'KkkkkkK', 'KkkkkkK', '.KkkkK.', '..KkK..', '...K...', '...K...', '..K....', '..K....', '...K...', '...K...'].map(function (r) { return r.replace(/k/g, k); }); }
   function drawTree() {
     var c = document.createElement('canvas'), q, k;
     c.width = 60; c.height = 80; q = c.getContext('2d');
@@ -438,11 +442,10 @@
       box(54, 37, 1, 5, 'K'); put(50, 42, lamp);
       put(9, 36, ['.....K.....', '....KMK....', '...KMMMK...', '..KMYYYMK..', '.KMMMYMMMK.', 'KMMYYYYYMMK', '.KMMMYMMMK.', '..KMYYYMK..', '...KMMMK...', '....KMK....', '.....K.....']);
     }
-    if (season === 'bday') {
+    if (party) {
       [[1, 6], [29, 31], [1, 54]].forEach(function (a, n) {    // bunting
         for (k = 0; k < 5; k++) { var c = ['T', 'Y', 'E', 'Z'][(k + n) % 4]; box(a[0] + 1 + k * 6, a[1] + 6, 4, 1, c); box(a[0] + 2 + k * 6, a[1] + 7, 2, 2, c); }
       });
-      var balloon = function (k) { return ['..KKK..', '.KkkkK.', 'KkHkkkK', 'KkkkkkK', 'KkkkkkK', '.KkkkK.', '..KkK..', '...K...', '...K...', '..K....', '..K....', '...K...', '...K...'].map(function (r) { return r.replace(/k/g, k); }); };
       put(23, 62, balloon('T')); put(31, 60, balloon('E')); put(51, 61, balloon('Y'));
     }
     if (season === 'halloween') {
@@ -834,14 +837,26 @@
     setTimeout(function () { h.remove(); }, 1300);
   }
 
-  // The portrait gets a hat too; the photo itself is untouched.
+  // The portrait dresses up as well; the photo itself is untouched.
   var portrait = document.querySelector('header .avatar');
-  if (portrait && season === 'xmas') {
-    var hat = icon(['.........KKKKKK.....', '.......KKMMMMMMKK...', '......KMMMMMMMMMMK..', '.....KMMMMMMMMMMMMK.', '....KMMMMMMMMVKKMKKK', '....KMMMMMMMMVK.KWWWK', '...KMMMMMMMMMVK.KWWWK', '...KMMMMMMMMMVK..KKK.',
-      '..KKKKKKKKKKKKKK....', '.KWWWWWWWWWWWWWWK...', '.KWWWWWWWWWWWWWWK...', '.KSSSSSSSSSSSSSSK...', '..KKKKKKKKKKKKKK....'].map(function (r) { return (r + '.....').slice(0, 21); }));
-    hat.className = 'avatar-hat'; hat.setAttribute('aria-hidden', 'true');
-    portrait.appendChild(hat);
+  function pin(name, rows) {
+    var wide = Math.max.apply(null, rows.map(function (r) { return r.length; }));
+    var c = icon(rows.map(function (r) { return (r + '.'.repeat(wide)).slice(0, wide); }));
+    c.className = 'avatar-pin ' + name; c.setAttribute('aria-hidden', 'true');
+    c.style.width = wide * 3 + 'px';
+    portrait.appendChild(c);
   }
+  if (portrait && season === 'xmas') pin('hat', ['.........KKKKKK', '.......KKMMMMMMKK', '......KMMMMMMMMMMK', '.....KMMMMMMMMMMMMK', '....KMMMMMMMMVKKMKKK', '....KMMMMMMMMVK.KWWWK', '...KMMMMMMMMMVK.KWWWK', '...KMMMMMMMMMVK..KKK',
+    '..KKKKKKKKKKKKKK', '.KWWWWWWWWWWWWWWK', '.KWWWWWWWWWWWWWWK', '.KSSSSSSSSSSSSSSK', '..KKKKKKKKKKKKKK']);
+  if (portrait && season === 'cny') {
+    pin('hat', ['........KK', '.......KYYK', '.......KYYK', '.....KKKKKKKK', '...KKMMMVVMMMKK', '..KMMMMMVVMMMMMK', '.KMRMMMMVVMMMMMMK', '.KMRMMMMVVMMMMMMK', '.KMMMMMMVVMMMMMMK', 'KKKKKKKKKKKKKKKKKK', 'KYYYYYYYMMYYYYYYYK', 'KYYYYYYYMMYYYYYYYK', '.KKKKKKKKKKKKKKKK']);
+    pin('lamp', ['....K', '....K', '....K', '..KKKKK', '..KYYYK', '.KMMMMMK', 'KMRMYMMMK', 'KMRMYMMMK', 'KMRMYMMMK', 'KMMMYMMMK', '.KMMMMMK', '..KYYYK', '..KKYKK', '....Y', '...Y.Y', '...Y.Y']);
+  }
+  if (portrait && season === 'fei') {
+    ['T', 'E', 'Y'].forEach(function (ink, n) { pin('balloon b' + n, balloon(ink)); });
+    pin('party', ['.......KKK', '......KWWWK', '......KWWWK', '.......KKK', '......KTTTK', '......KTTTK', '.....KYYYYYK', '.....KYYYYYK', '....KEEEEEEEK', '....KEEEEEEEK', '...KTTTTTTTTTK', '...KTTTTTTTTTK', '..KYYYYYYYYYYYK', '..KYYYYYYYYYYYK', '.KWWWWWWWWWWWWWK', '.KKKKKKKKKKKKKKK']);
+  }
+  if (portrait && season === 'halloween') pin('horns', ['.KK..............KK', 'KMK..............KMK', 'KMMK............KMMK', 'KMMK............KMMK', 'KMMMK..........KMMMK', '.KMMMK........KMMMK', '.KVMMMK......KMMMVK', '..KVVVK......KVVVK', '...KKK........KKK']);
 
   if (still) {
     dir = -1; act = 'nap';

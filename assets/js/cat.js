@@ -126,14 +126,19 @@
     return f;
   }
   // Sitting: the head is 26 wide, the body a 5-row strip below it.
-  function sit(mood, sway, nod) {
+  // tilt: how far the head leans to one side, in rows per column
+  function sit(mood, sway, nod, tilt) {
     return new Grid().lay(function (g) {                       // tail
       g.box(28, 23, 7, 4, 'D'); g.box(32, 17 - sway, 5, 9 + sway, 'D'); g.box(33, 16 - sway, 3, 1, 'D'); g.box(33, 18 - sway, 1, 3, 'B');
     }).lay(function (g) {                                      // body
       g.box(11, 21, 18, 2, 'W'); g.box(10, 23, 20, 4, 'W');
       g.box(10, 23, 2, 4, 'S'); g.box(28, 23, 2, 4, 'S');
       [13, 17, 22, 26].forEach(function (x) { g.box(x, 25, 1, 2, 'K'); });
-    }).also(jacket(10, 21, 20, 4)).lay(head(7, 6 + nod, mood)).also(function (g) {
+    }).also(jacket(10, 21, 20, 4)).also(function (g) {
+      if (!tilt) return g.lay(head(7, 6 + nod, mood));
+      var h = new Grid().lay(head(7, 6 + nod, mood));
+      Object.keys(h.c).forEach(function (n) { g.dot(n % W, (n / W | 0) + Math.round((n % W - 20) * tilt), h.c[n]); });
+    }).also(function (g) {
       if (party && !plain) g.lay(function (g) {    // cake with a candle
         g.box(1, 23, 8, 4, 'P'); g.box(1, 23, 8, 1, 'H'); g.dot(2, 24, 'H'); g.dot(5, 24, 'H'); g.dot(7, 24, 'H'); g.box(1, 26, 8, 1, 'F');
         g.box(4, 20, 1, 3, 'E'); g.box(4, 18, 1, 2, 'Y');
@@ -251,6 +256,7 @@
     lick: [170, [sit('lick2', 0, 0), sit('lick', 0, 0), sit('lick', 1, 0), sit('lick2', 1, 0)]],
     talk: [190, [sit('talk', 0, 0), sit('', 0, 0), sit('talk', 1, 0), sit('', 1, 0), sit('', 2, 0), sit('talk', 2, 0), sit('', 1, 0), sit('shut', 0, 0)]],
     eat: [330, [eat(3, 0), eat(3, 2), eat(3, 3), eat(2, 0), eat(2, 2), eat(2, 3), eat(1, 0), eat(1, 2), eat(1, 3), eat(0, 2), eat(0, 3), eat(0, 0)]],
+    peek: [320, [sit('', 0, 1, 0.17), sit('', 0, 1, 0.17), sit('', 1, 1, 0.17), sit('', 2, 1, 0.17), sit('', 1, 1, 0.17), sit('shut', 0, 1, 0.17)]],
     pet: [180, [sit('shut', 0, 0), sit('shut', 2, 1)]],
     walk: [130, [side(0, [-2, 2, 2, -2], 0, 0), side(1, [0, 0, 0, 0], 0, 0), side(0, [2, -2, -2, 2], 1, 0), side(1, [0, 0, 0, 0], 1, 0)]],
     run: [80, [side(3, [-4, 4, -5, 5], 0, 0), side(1, [-1, 2, -2, 3], 1, 0), side(0, [4, -4, 3, -3], 2, 1), side(2, [2, -1, 3, 0], 1, 0)]],
@@ -731,6 +737,39 @@
     x = clamp(x + Math.sign(d) * 210 * u * dt, s);
   }
 
+  // Very rarely a banana slug, UC Santa Cruz's mascot Sammy, crawls along the floor under the sidebar.
+  // One visit in twenty, at most once. Add ?slug to the address to see it now.
+  var slug = null, nextSlug = /[?&]slug\b/.test(location.search) ? 0 : Math.random() < 0.05 ? performance.now() + rnd(20000, 70000) : Infinity;
+  function startSlug(now) {
+    nextSlug = Infinity;
+    slug = document.createElement('div');
+    slug.className = 'cat-slug'; slug.setAttribute('aria-hidden', 'true');
+    [['...................Y..Y..', '...................KY.YK.', '.......KKKKKKK.....KYYYK.', '....KKKYYYYYYYKKKKKYYYYYK', '..KKYYYYFYYYYYYYYYYYNYYYK', 'KKYYYYYYYYYYFYYYYYYYYYYYK', 'KOOYYYOOYYYOOYYYOOYYYOOK.', '.KKKKKKKKKKKKKKKKKKKKKK..'],
+     ['...................Y..Y..', '..........KKKKK....KY.YK.', '.......KKKYYYYYKK..KYYYK.', '.....KKYYYYYYYYYYKKYYYYYK', '....KYYYYFYYYYYYYYYYNYYYK', '...KYYYYYYYYYFYYYYYYYYYYK', '...KOYYOOYYYOOYYOOYYYOOK.', '....KKKKKKKKKKKKKKKKKKK..']
+    ].forEach(function (rows) { slug.appendChild(icon(rows)); });
+    slug.x = -50;
+    document.body.appendChild(slug);
+    var s = floorSpan();
+    if (!perch && x < s[1] - 90) go(rnd(s[1] - 60, s[1]), false, now);       // make room
+    else set('lick', 2000, now);
+    after = watch;
+  }
+  function watch(now) {
+    if (!slug) return decide(now);
+    if (slug.x < 50) { face(slug.x); set('sit', 400, now); after = watch; return; }
+    face(slug.x + 25); set('peek', 4200, now);
+    after = function (t) { set('peek', 2600, t); shout('Hi, Sammy!'); };
+  }
+  function crawl(now, dt) {
+    var s = floorSpan(), end = document.querySelector('section').getBoundingClientRect().left - 62;
+    if (!s) { slug.remove(); slug = null; return; }
+    var long = Math.floor(now / 560) % 2;      // stretch, then pull up behind
+    slug.x += (long ? 26 : 8) * dt;
+    slug.children[0].style.opacity = long; slug.children[1].style.opacity = 1 - long;
+    slug.style.transform = 'translateX(' + Math.round(slug.x) + 'px)';
+    if (slug.x > end) { var el = slug; slug = null; el.classList.add('gone'); setTimeout(function () { el.remove(); }, 900); }
+  }
+
   // Late at night on the visitor's clock (11 pm to 6 am) it is sleepy, and wonders why you are not.
   var nextYawn = performance.now() + 7000, nextGreet = performance.now() + 5000;
   function night() { var h = new Date().getHours(); return h >= 23 || h < 6; }
@@ -740,6 +779,7 @@
       if (perch === desk.el && floorSpan()) return jump(null, clamp(x + 120, floorSpan()), now);
       clearDesk();
     }
+    if (now > nextSlug && floorSpan()) return startSlug(now);
     if (now > nextTalk && placeBubble(say)) {
       nextTalk = now + rnd(18000, 32000);
       return set('talk', 4200, now);
@@ -793,6 +833,7 @@
   }
   function frame(now) {
     var dt = Math.min(0.05, (now - last) / 1000); last = now;
+    if (slug) crawl(now, dt);
     if (hidden) { returnIfRoom(now); requestAnimationFrame(frame); return; }
     if (leap) {
       var k = Math.min(1, (now - leap.t) / leap.ms), y1 = top(leap.p);
@@ -857,6 +898,18 @@
     pin('party', ['.......KKK', '......KWWWK', '......KWWWK', '.......KKK', '......KTTTK', '......KTTTK', '.....KYYYYYK', '.....KYYYYYK', '....KEEEEEEEK', '....KEEEEEEEK', '...KTTTTTTTTTK', '...KTTTTTTTTTK', '..KYYYYYYYYYYYK', '..KYYYYYYYYYYYK', '.KWWWWWWWWWWWWWK', '.KKKKKKKKKKKKKKK']);
   }
   if (portrait && season === 'halloween') pin('horns', ['.KK..............KK', 'KMK..............KMK', 'KMMK............KMMK', 'KMMK............KMMK', 'KMMMK..........KMMMK', '.KMMMK........KMMMK', '.KVMMMK......KMMMVK', '..KVVVK......KVVVK', '...KKK........KKK']);
+
+  // A few slow pixel snowflakes behind the text at Christmas. All crosses: single dots read as stray punctuation.
+  if (season === 'xmas' && !still) {
+    var sky = document.createElement('div');
+    sky.className = 'snow'; sky.setAttribute('aria-hidden', 'true');
+    for (var n = 0, many = innerWidth > 760 ? 12 : 6; n < many; n++) {
+      var flake = icon(['.W.', 'WWW', '.W.']), fall = rnd(32, 52);
+      flake.style.cssText = 'left:' + (n + Math.random()) / many * 100 + '%;width:' + (n % 3 ? 6 : 9) + 'px;--drift:' + rnd(-40, 40) + 'px;animation-duration:' + fall + 's;animation-delay:' + -Math.random() * fall + 's';
+      sky.appendChild(flake);
+    }
+    document.body.appendChild(sky);
+  }
 
   if (still) {
     dir = -1; act = 'nap';

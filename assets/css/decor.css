@@ -51,6 +51,8 @@ a:hover { color: var(--d-rose); }
 
 /* Stripe along the top edge */
 body { border-top: 3px solid var(--d-stripe); }
+/* Selected text: muted sage with dark ink, so links and rose notes stay readable too */
+::selection { background: #9dbfa8; color: #17211d; text-shadow: none; }
 
 /* Two faint washes of colour that drift slowly behind the page */
 body::before {
@@ -172,7 +174,7 @@ section h2:hover::after { width: 64px; }
 /* On paper: dark ink on white */
 @media print {
   :root { color-scheme: light; --d-bg: #fff; --d-text: #333; --d-strong: #111; --d-head: #1f4a3b; --d-link: #2a6b52; --d-rose: #a33; }
-  body::before, .cat, .cat-wand, .cat-tree, .cat-ball, .cat-desk, .cat-mug, .avatar-pin { display: none !important; }
+  body::before, .cat, .cat-wand, .cat-tree, .cat-ball, .cat-desk, .cat-mug, .avatar-pin, .snow, .cat-slug { display: none !important; }
 }
 
 /* Holiday hat, lantern or horns on the portrait */
@@ -192,3 +194,20 @@ header .avatar { position: relative; display: block; }
 /* Confetti on the acceptance rates, assets/js/eggs.js */
 .egg { cursor: pointer; }
 .egg-bit { position: fixed; z-index: 12; pointer-events: none; }
+
+/* Click the email to copy it, assets/js/copy-email.js */
+.mail { position: relative; display: inline-block; }
+.mail email { cursor: pointer; }
+.mail email:hover { color: var(--d-link); }
+.mail email:focus-visible { outline: 2px solid var(--d-link); outline-offset: 3px; }
+.mail-tip { left: calc(100% + 12px); bottom: -2px; z-index: 5; pointer-events: none; -webkit-user-select: none; user-select: none; }
+
+/* Christmas snow, behind everything */
+.snow { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.snow canvas { position: absolute; top: -12px; height: auto; opacity: 0.2; image-rendering: pixelated; animation: snow-fall linear infinite; }
+@keyframes snow-fall { to { transform: translate(var(--drift), calc(100vh + 24px)); } }
+
+/* Banana slug, a rare visitor */
+.cat-slug { position: fixed; left: 0; bottom: 0; width: 50px; height: 16px; z-index: 9; pointer-events: none; transition: opacity 0.8s; }
+.cat-slug canvas { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
+.cat-slug.gone { opacity: 0; }
